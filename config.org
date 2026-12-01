@@ -471,6 +471,7 @@ Not convinced that it's better then =yasnippet=.
     :general
     ("C-x b" 'consult-buffer)
     ("M-g r" 'consult-ripgrep)
+    ("M-g G" 'consult-grep)
     ("M-g i" 'consult-imenu)
     ("M-g f" 'consult-flymake)
     ("C-s"   'consult-line)
@@ -1140,14 +1141,6 @@ General bindings
     (gdb-debuginfod-enable-setting nil))
 #+end_src
 
-*** Devdocs - Documentation
-#+begin_src emacs-lisp
-  (use-package devdocs
-    :ensure t
-    :general
-    (leader-map "k" 'devdocs-lookup))
-#+end_src
-
 ** Elisp
 #+begin_src emacs-lisp
   (use-package elisp-mode
@@ -1360,13 +1353,13 @@ Why is =rust-mode= not part Emacs?
 #+begin_src emacs-lisp
   (use-package gnus
     :general
-    (leader-map "am" 'gnus)
     (gnus-summary-mode-map
      :states 'normal
      "n" 'gnus-summary-next-page
      "p" 'gnus-summary-prev-page
      "u" 'gnus-summary-put-mark-as-unread
-     "!" 'gnus-summary-put-mark-as-ticked)
+     "!" 'gnus-summary-put-mark-as-ticked
+     "TAB" 'gnus-summary-toggle-thread)
     (gnus-group-mode-map
      :states 'normal
      "q" 'bury-buffer)
@@ -1442,6 +1435,11 @@ Why is =rust-mode= not part Emacs?
        ("news.gmane.io"
         (display . 1000))))
     :config
+    (defun gnus-summary-toggle-thread ()
+      "Toggle hiding of the thread at point."
+      (interactive nil gnus-summary-mode)
+      (or (gnus-summary-show-thread)
+          (gnus-summary-hide-thread)))
     ;; Gnus should use display-buffer
     (advice-add 'gnus :before
                 (defun gnus--advice (&rest _)
@@ -1513,12 +1511,7 @@ Why is =rust-mode= not part Emacs?
 
 ** Define Word - Thesaurus
 #+begin_src emacs-lisp
-  (use-package define-word
-    :ensure t
-    :general
-    (leader-map
-      "at" 'define-word-at-point
-      "aT" 'define-word))
+  (use-package define-word :ensure t)
 #+end_src
 
 ** Rcirc - Irc
