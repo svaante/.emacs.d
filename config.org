@@ -38,6 +38,14 @@
     (inhibit-startup-screen t))
 #+end_src
 
+** Server - Let emacsclient connect
+#+begin_src emacs-lisp
+  (use-package server
+    :config
+    (unless (server-running-p)
+      (server-start)))
+#+end_src
+
 * Looks
 ** Font
 #+begin_src emacs-lisp
@@ -1243,11 +1251,10 @@ Why is =rust-mode= not part Emacs?
     (("C-c a a" . acpe)
      ("C-c a l" . acpe-list)
      ("C-c a s" . acpe-scratch)
-     ("C-c a i" . acpe-insert))
+     ("C-c a i" . acpe-insert)
+     ("C-c a c" . acpe-capture))
     :hook
-    (acpe-list-mode . hl-line-mode)
-    :config
-    (evil-make-overriding-map acpe-list-mode-map))
+    (acpe-list-mode . hl-line-mode))
 #+end_src
 * Misc files
 #+begin_src emacs-lisp
