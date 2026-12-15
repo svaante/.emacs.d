@@ -1252,7 +1252,9 @@ Why is =rust-mode= not part Emacs?
      ("C-c a l" . acpe-list)
      ("C-c a s" . acpe-scratch)
      ("C-c a i" . acpe-insert)
-     ("C-c a c" . acpe-capture))
+     ("C-c a c" . acpe-capture)
+     ("C-c a n" . acpe-next-waiting)
+     ("C-c a p" . acpe-previous-waiting))
     :hook
     (acpe-list-mode . hl-line-mode))
 #+end_src
